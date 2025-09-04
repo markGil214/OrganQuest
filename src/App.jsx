@@ -4,7 +4,6 @@ import RegisterPage from './pages/RegisterPage'
 import WelcomePage from './pages/WelcomePage'
 import MainMenu from './pages/MainMenu'
 import QuizMenu from './pages/QuizMenu'
-import ScanExploreMenu from './pages/ScanExploreMenu'
 import ARScanner from './pages/ARScanner'
 import './App.css'
 
@@ -36,7 +35,9 @@ function App() {
       } else if (hash === 'quiz/timed') {
         setCurrentPage('quiz-timed');
       } else if (hash === 'scan-explore') {
-        setCurrentPage('scan-explore');
+        // Redirect directly to AR organ viewer
+        window.location.href = '/ar-viewer/organ-viewer.html';
+        return;
       } else if (hash.startsWith('ar-scanner/')) {
         setCurrentPage('ar-scanner');
       } else {
@@ -73,8 +74,6 @@ function App() {
         />;
       case 'quiz':
         return <QuizMenu />;
-      case 'scan-explore':
-        return <ScanExploreMenu />;
       case 'ar-scanner':
         return <ARScanner />;
       case 'quiz-mcq':

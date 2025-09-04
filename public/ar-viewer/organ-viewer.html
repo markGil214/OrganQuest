@@ -1,0 +1,202 @@
+<!doctype html>
+<html>
+<head>
+    <meta name='viewport' content='width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0'>
+    <title>AR Organ Selector - Kids Anatomy</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            color: #667eea;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 0 0 15px 0;
+        }
+        
+        .subtitle {
+            color: #555;
+            font-size: 1.2rem;
+            margin: 0 0 25px 0;
+            line-height: 1.5;
+        }
+        
+        .back-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .back-btn:hover {
+            background: #5a67d8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .organs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .organ-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+        
+        .organ-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+        
+        .organ-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .organ-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+        
+        .organ-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .heart { color: #ff6b6b; }
+        .brain { color: #8e44ad; }
+        .lungs { color: #3498db; }
+        .liver { color: #e67e22; }
+        .kidney { color: #e74c3c; }
+        .stomach { color: #27ae60; }
+        
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .footer-text {
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .title { font-size: 2rem; }
+            .subtitle { font-size: 1.1rem; }
+            .organs-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .organ-icon { font-size: 3.5rem; }
+            .organ-name { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🔬 AR Organ Explorer</h1>
+            <p class="subtitle">Choose an organ to explore in amazing 3D augmented reality! Point your camera at the AR marker to see each organ come to life!</p>
+            <button class="back-btn" onclick="goBack()">← Back to Main Menu</button>
+        </div>
+        
+        <div class="organs-grid">
+            <a href="heart.html" class="organ-card">
+                <span class="organ-icon">❤️</span>
+                <h2 class="organ-name heart">Heart</h2>
+                <p class="organ-description">Explore your amazing heart! Watch it beat and learn how it pumps blood through your body.</p>
+            </a>
+            
+            <a href="brain.html" class="organ-card">
+                <span class="organ-icon">🧠</span>
+                <h2 class="organ-name brain">Brain</h2>
+                <p class="organ-description">Discover your incredible brain! The control center that helps you think, learn, and dream.</p>
+            </a>
+            
+            <a href="lungs.html" class="organ-card">
+                <span class="organ-icon">🫁</span>
+                <h2 class="organ-name lungs">Lungs</h2>
+                <p class="organ-description">See how your lungs work! Watch them breathe and learn how they give you oxygen.</p>
+            </a>
+            
+            <a href="liver.html" class="organ-card">
+                <span class="organ-icon">🫶</span>
+                <h2 class="organ-name liver">Liver</h2>
+                <p class="organ-description">Meet your hardworking liver! It cleans your blood and helps digest your food.</p>
+            </a>
+            
+            <a href="kidney.html" class="organ-card">
+                <span class="organ-icon">🫘</span>
+                <h2 class="organ-name kidney">Kidney</h2>
+                <p class="organ-description">Explore your kidneys! These amazing filters clean your blood every day.</p>
+            </a>
+            
+            <a href="stomach.html" class="organ-card">
+                <span class="organ-icon">🥞</span>
+                <h2 class="organ-name stomach">Stomach</h2>
+                <p class="organ-description">Visit your stomach! See where your food goes and how it gets digested.</p>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p class="footer-text">🎯 Click any organ above to start your AR adventure!</p>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            // Navigate back to main menu
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage('goToMainMenu', '*');
+            } else {
+                window.location.href = '../home#main-menu';
+            }
+        }
+    </script>
+</body>
+</html>
